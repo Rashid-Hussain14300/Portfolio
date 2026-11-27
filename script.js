@@ -122,3 +122,5 @@
     });
   });
 })();
+
+(()=>{const input=document.querySelector('#workSearch'),buttons=[...document.querySelectorAll('[data-filter]')],cards=[...document.querySelectorAll('.work-card')];let category='All';function update(){let count=0;cards.forEach(c=>{c.hidden=!( (category==='All'||c.dataset.category===category)&&c.textContent.toLowerCase().includes(input.value.trim().toLowerCase()));if(!c.hidden)count++});document.querySelector('#noWork').hidden=!!count;}input.addEventListener('input',update);buttons.forEach(b=>b.addEventListener('click',()=>{category=b.dataset.filter;buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));update()}));})();
