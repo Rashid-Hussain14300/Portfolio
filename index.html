@@ -82,71 +82,69 @@
 </div>
 <a aria-label="Scroll to skills" class="scroll-indicator" href="#skills"><span></span><i class="fa-solid fa-arrow-down"></i></a>
 </div></section>
+
 <section class="skills-galaxy-section content-section" id="skills">
-<div class="container">
-<div class="section-heading text-center reveal">
-<span class="section-kicker">NETSUITE TECHNOLOGY GALAXY</span>
-<h2 class="section-title mt-2">NetSuite Technology Galaxy – Interactive Technical Skills</h2>
-<p class="section-copy mx-auto">A modern animated skills showcase inspired by the Musa Imran style, customized for Oracle NetSuite, enterprise reporting, .NET development and ERP automation.</p>
-</div>
-<div class="row align-items-center g-4 mt-4">
-<div class="col-lg-7">
-<div class="galaxy-card reveal">
-<div class="galaxy-card-top">
-<div>
-<span class="galaxy-micro">Interactive View</span>
-<h3>Orbiting skill system</h3>
-</div>
-<div class="galaxy-chips">
-<span>ERP Core</span>
-<span>Reporting &amp; UI</span>
-<span>Integration &amp; Tools</span>
-</div>
-</div>
-<div aria-label="Interactive technical skills galaxy" class="galaxy-stage" id="skillsGalaxy">
-<div class="galaxy-stars" id="galaxyStars"></div>
-<div class="galaxy-orbit orbit-1" data-orbit="1"></div>
-<div class="galaxy-orbit orbit-2" data-orbit="2"></div>
-<div class="galaxy-orbit orbit-3" data-orbit="3"></div>
-<div class="galaxy-core">
-<strong>Oracle<br/>NetSuite</strong>
-<span>ERP Developer</span>
-</div>
-</div>
-<div class="galaxy-footer">
-<p id="galaxyHint"><i class="fa-solid fa-arrow-pointer me-2"></i>Hover or focus a skill to view details.</p>
-<div class="galaxy-actions">
-<button class="btn btn-sm btn-outline-light" id="galaxyPauseBtn" type="button"><i class="fa-solid fa-pause me-2"></i>Pause</button>
-<button class="btn btn-sm btn-warning" id="galaxyPlayBtn" type="button"><i class="fa-solid fa-play me-2"></i>Play</button>
-</div>
-</div>
-</div>
-</div>
-<div class="col-lg-5">
-<div class="galaxy-info-card reveal reveal-delay">
-<span class="galaxy-micro">Selected Skill</span>
-<h3 id="galaxySkillName">SuiteScript 2.1</h3>
-<p id="galaxySkillDesc">Custom Suitelets, User Events, Client Scripts and business automation tailored for Oracle NetSuite environments.</p>
-<div class="galaxy-meta-grid">
-<div class="galaxy-meta-item"><small>Category</small><strong id="galaxySkillCategory">ERP Core</strong></div>
-<div class="galaxy-meta-item"><small>Focus</small><strong id="galaxySkillFocus">Automation</strong></div>
-<div class="galaxy-meta-item"><small>Use Cases</small><strong id="galaxySkillUse">Suitelets, Workflows, Logic</strong></div>
-<div class="galaxy-meta-item"><small>Strength</small><strong id="galaxySkillLevel">Advanced</strong></div>
-</div>
-<div class="galaxy-stat-row">
-<div class="galaxy-stat-box"><span>ERP Core</span><strong>6 Skills</strong></div>
-<div class="galaxy-stat-box"><span>Reporting &amp; UI</span><strong>6 Skills</strong></div>
-<div class="galaxy-stat-box"><span>Tools &amp; Integration</span><strong>6 Skills</strong></div>
-</div>
-<div class="galaxy-note">
-<i class="fa-solid fa-circle-info"></i>
-<span>This section is designed to feel more premium and interactive than a normal icon grid, while keeping your real NetSuite and .NET strengths clear.</span>
-</div>
-</div>
-</div>
-</div>
-</div>
+  <div class="container">
+    <div class="section-heading text-center reveal">
+      <span class="section-kicker">NETSUITE TECHNOLOGY GALAXY</span>
+      <h2 class="section-title mt-2">NetSuite Technology Galaxy – Interactive Technical Skills</h2>
+      <p class="section-copy mx-auto">A premium animated skills showcase inspired by the Musa Imran style. The system rotates automatically and pauses when you hover a skill.</p>
+    </div>
+
+    <div class="galaxy-layout row g-4 align-items-center mt-4">
+      <div class="col-xl-8 col-lg-7">
+        <div class="galaxy-showcase reveal">
+          <div class="galaxy-stage-clean" id="skillsGalaxy" aria-label="Interactive technical skills galaxy">
+            <div class="galaxy-bg-stars" id="galaxyStars"></div>
+            <div class="galaxy-ring ring-1" data-orbit="1"></div>
+            <div class="galaxy-ring ring-2" data-orbit="2"></div>
+            <div class="galaxy-ring ring-3" data-orbit="3"></div>
+            <div class="galaxy-core-clean">
+              <div class="galaxy-core-inner">
+                <strong>Oracle NetSuite</strong>
+                <span>ERP Developer</span>
+              </div>
+            </div>
+          </div>
+          <div class="galaxy-bottom-bar">
+            <p id="galaxyHint"><i class="fa-solid fa-wand-magic-sparkles me-2"></i>Auto rotating galaxy • hover over a skill to pause</p>
+            <div class="galaxy-actions">
+              <button class="btn btn-sm btn-outline-light" id="galaxyPauseBtn" type="button"><i class="fa-solid fa-pause me-2"></i>Pause</button>
+              <button class="btn btn-sm btn-warning" id="galaxyPlayBtn" type="button"><i class="fa-solid fa-play me-2"></i>Play</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-xl-4 col-lg-5">
+        <div class="galaxy-detail-card reveal reveal-delay">
+          <span class="galaxy-micro">Selected Skill</span>
+          <div class="galaxy-selected-head">
+            <div class="galaxy-selected-icon" id="galaxySelectedIcon">
+              <img src="images/skill-netsuite.svg" alt="NetSuite icon" />
+            </div>
+            <div>
+              <h3 id="galaxySkillName">SuiteScript 2.1</h3>
+              <p class="galaxy-selected-type" id="galaxySkillCategory">ERP Core</p>
+            </div>
+          </div>
+          <p id="galaxySkillDesc">Custom business logic, automation and tailored NetSuite solutions using SuiteScript 2.x for real enterprise workflows.</p>
+          <div class="galaxy-info-list">
+            <div class="galaxy-info-item"><span>Focus</span><strong id="galaxySkillFocus">Automation</strong></div>
+            <div class="galaxy-info-item"><span>Use Cases</span><strong id="galaxySkillUse">Suitelets, User Events, Client Scripts</strong></div>
+            <div class="galaxy-info-item"><span>Strength</span><strong id="galaxySkillLevel">Advanced</strong></div>
+          </div>
+          <div class="galaxy-legend">
+            <span><i class="legend-dot legend-core"></i> ERP Core</span>
+            <span><i class="legend-dot legend-ui"></i> Reporting &amp; UI</span>
+            <span><i class="legend-dot legend-tools"></i> Tools &amp; Integration</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
+
 <section class="content-section section-alt" id="about">
 <div class="container">
 <div class="row g-5 align-items-center">

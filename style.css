@@ -234,3 +234,49 @@ h1,h2,h3,h4,h5,h6{font-family:Manrope,Poppins,sans-serif}
   .galaxy-stage .galaxy-node{width:54px;height:54px}
   .galaxy-stage .galaxy-node-badge{width:38px;height:38px;font-size:11px}
 }
+
+
+/* ===== Galaxy redesign v2 ===== */
+.skills-galaxy-section{background:radial-gradient(circle at 50% 0%,rgba(94,234,212,.08),transparent 30%),linear-gradient(180deg,#07101d,#081321 48%,#09111c)}
+.galaxy-layout{align-items:center}
+.galaxy-showcase,.galaxy-detail-card{background:linear-gradient(160deg,rgba(15,27,44,.96),rgba(10,18,32,.98));border:1px solid rgba(255,255,255,.08);border-radius:28px;box-shadow:0 24px 70px rgba(0,0,0,.28)}
+.galaxy-showcase{padding:24px}
+.galaxy-stage-clean{position:relative;min-height:650px;border-radius:28px;overflow:hidden;background:radial-gradient(circle at center,rgba(38,70,116,.46),rgba(9,15,26,.97) 34%,rgba(3,7,13,1) 74%)}
+.galaxy-stage-clean::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at center,rgba(125,211,252,.06),transparent 42%)}
+.galaxy-bg-stars{position:absolute;inset:0}
+.galaxy-star{position:absolute;border-radius:50%;background:rgba(255,255,255,.85);box-shadow:0 0 12px rgba(255,255,255,.18)}
+.galaxy-ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:1px dashed rgba(160,176,198,.22);border-radius:50%;pointer-events:none}
+.galaxy-stage-clean .ring-1{width:260px;height:260px;animation:galaxySpinCW 22s linear infinite}
+.galaxy-stage-clean .ring-2{width:390px;height:390px;animation:galaxySpinCCW 30s linear infinite}
+.galaxy-stage-clean .ring-3{width:540px;height:540px;animation:galaxySpinCW 40s linear infinite}
+.galaxy-core-clean{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:190px;height:190px;border-radius:50%;z-index:3;display:grid;place-items:center;background:radial-gradient(circle at 30% 30%,#314d88,#162441 68%,#0d1729);border:1px solid rgba(155,190,255,.42);box-shadow:0 0 0 18px rgba(125,211,252,.04),0 0 70px rgba(59,130,246,.24),inset 0 0 40px rgba(255,255,255,.06)}
+.galaxy-core-inner{text-align:center;padding:18px}
+.galaxy-core-inner strong{display:block;font:800 30px/1.08 Manrope,Poppins,sans-serif;letter-spacing:-.03em;color:#fff}
+.galaxy-core-inner span{display:block;margin-top:10px;font-size:14px;color:#c7d2fe}
+.galaxy-skill-node{position:absolute;left:50%;top:50%;width:74px;height:74px;transform:translate(-50%,-50%);pointer-events:auto;display:grid;place-items:center;border-radius:50%;background:rgba(8,14,24,.96);border:1px solid rgba(255,255,255,.1);box-shadow:0 16px 35px rgba(0,0,0,.3);transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;overflow:hidden}
+.galaxy-skill-node:hover,.galaxy-skill-node:focus,.galaxy-skill-node.is-active{transform:translate(-50%,-50%) scale(1.1);border-color:var(--node-color,#5eead4);box-shadow:0 0 0 4px rgba(94,234,212,.12),0 20px 42px rgba(0,0,0,.35);outline:none;z-index:5}
+.galaxy-skill-node::before{content:"";position:absolute;inset:6px;border-radius:50%;background:linear-gradient(145deg,rgba(255,255,255,.06),rgba(255,255,255,.02));pointer-events:none}
+.galaxy-skill-node img{position:relative;z-index:1;width:38px;height:38px;object-fit:contain;animation:none !important;filter:drop-shadow(0 2px 10px rgba(0,0,0,.18))}
+.galaxy-skill-node .galaxy-fallback{position:relative;z-index:1;font-weight:800;font-size:12px;letter-spacing:.03em;color:var(--node-color,#fff)}
+.galaxy-node-shell{position:absolute;left:50%;top:50%;width:0;height:0;transform:rotate(var(--angle)) translateX(var(--distance));pointer-events:none}
+.galaxy-stage-clean .ring-1 .galaxy-node-shell{--distance:130px}.galaxy-stage-clean .ring-2 .galaxy-node-shell{--distance:195px}.galaxy-stage-clean .ring-3 .galaxy-node-shell{--distance:270px}
+.skills-galaxy-section.paused .galaxy-ring{animation-play-state:paused}
+.galaxy-bottom-bar{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:18px;flex-wrap:wrap}
+.galaxy-bottom-bar p{margin:0;color:#b5c6d9;font-size:14px}.galaxy-actions{display:flex;gap:10px}
+.galaxy-detail-card{padding:28px;height:100%}
+.galaxy-selected-head{display:flex;gap:16px;align-items:center;margin:12px 0 16px}
+.galaxy-selected-icon{width:74px;height:74px;border-radius:22px;display:grid;place-items:center;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+.galaxy-selected-icon img{width:42px;height:42px;object-fit:contain}
+.galaxy-detail-card h3{font-size:30px;font-weight:800;margin:0 0 4px}
+.galaxy-selected-type{margin:0;color:#84e9db;font-size:14px;font-weight:700}
+.galaxy-detail-card p{font-size:15px;line-height:1.75;color:#cad7e5}
+.galaxy-info-list{display:grid;gap:14px;margin:22px 0}.galaxy-info-item{padding:16px 18px;border-radius:18px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06)}
+.galaxy-info-item span{display:block;font-size:12px;color:#88a0b6;margin-bottom:5px}.galaxy-info-item strong{display:block;font-size:14px;color:#fff;line-height:1.55}
+.galaxy-legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}.galaxy-legend span{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.03);font-size:12px;color:#dbe8f5}
+.legend-dot{display:inline-block;width:10px;height:10px;border-radius:50%}.legend-core{background:#5eead4}.legend-ui{background:#facc15}.legend-tools{background:#a78bfa}
+@keyframes galaxySpinCW{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes galaxySpinCCW{from{transform:translate(-50%,-50%) rotate(360deg)}to{transform:translate(-50%,-50%) rotate(0deg)}}
+@media(max-width:1399px){.galaxy-stage-clean{min-height:610px}.galaxy-stage-clean .ring-1{width:240px;height:240px}.galaxy-stage-clean .ring-2{width:360px;height:360px}.galaxy-stage-clean .ring-3{width:500px;height:500px}.galaxy-stage-clean .ring-1 .galaxy-node-shell{--distance:120px}.galaxy-stage-clean .ring-2 .galaxy-node-shell{--distance:180px}.galaxy-stage-clean .ring-3 .galaxy-node-shell{--distance:250px}}
+@media(max-width:1199px){.galaxy-stage-clean{min-height:560px}.galaxy-stage-clean .ring-1{width:210px;height:210px}.galaxy-stage-clean .ring-2{width:320px;height:320px}.galaxy-stage-clean .ring-3{width:440px;height:440px}.galaxy-stage-clean .ring-1 .galaxy-node-shell{--distance:105px}.galaxy-stage-clean .ring-2 .galaxy-node-shell{--distance:160px}.galaxy-stage-clean .ring-3 .galaxy-node-shell{--distance:220px}.galaxy-core-clean{width:170px;height:170px}.galaxy-core-inner strong{font-size:26px}}
+@media(max-width:991px){.galaxy-stage-clean{min-height:520px}.galaxy-detail-card{padding:24px}.galaxy-detail-card h3{font-size:26px}}
+@media(max-width:767px){.galaxy-showcase{padding:18px}.galaxy-stage-clean{min-height:430px}.galaxy-stage-clean .ring-1{width:170px;height:170px}.galaxy-stage-clean .ring-2{width:260px;height:260px}.galaxy-stage-clean .ring-3{width:350px;height:350px}.galaxy-stage-clean .ring-1 .galaxy-node-shell{--distance:85px}.galaxy-stage-clean .ring-2 .galaxy-node-shell{--distance:130px}.galaxy-stage-clean .ring-3 .galaxy-node-shell{--distance:175px}.galaxy-core-clean{width:126px;height:126px}.galaxy-core-inner strong{font-size:20px}.galaxy-core-inner span{font-size:12px}.galaxy-skill-node{width:54px;height:54px}.galaxy-skill-node img{width:28px;height:28px}.galaxy-selected-head{align-items:flex-start}.galaxy-selected-icon{width:62px;height:62px}.galaxy-selected-icon img{width:34px;height:34px}.galaxy-detail-card h3{font-size:22px}.galaxy-bottom-bar{align-items:flex-start}}
