@@ -126,6 +126,7 @@
 (()=>{const input=document.querySelector('#workSearch'),buttons=[...document.querySelectorAll('[data-filter]')],cards=[...document.querySelectorAll('.work-card[data-category]')];let category='All';function update(){let count=0;cards.forEach(c=>{c.hidden=!( (category==='All'||c.dataset.category===category)&&c.textContent.toLowerCase().includes(input.value.trim().toLowerCase()));if(!c.hidden)count++});document.querySelector('#noWork').hidden=!!count;}input.addEventListener('input',update);buttons.forEach(b=>b.addEventListener('click',()=>{category=b.dataset.filter;buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));update()}));})();
 
 
+
 // ===== Interactive NetSuite Technology Galaxy =====
 (() => {
   const section = document.querySelector('#skills.skills-galaxy-section');
@@ -142,81 +143,82 @@
   const pauseBtn = document.querySelector('#galaxyPauseBtn');
   const playBtn = document.querySelector('#galaxyPlayBtn');
 
-  const orbitSize = { 1: 125, 2: 185, 3: 250 };
-  const colors = {
-    core: '#8b5cf6',
-    ui: '#fbbf24',
-    tool: '#5eead4'
-  };
-
   const skills = [
-    { orbit: 1, label: 'SS', name: 'SuiteScript 2.1', category: 'ERP Core', focus: 'Automation', use: 'Suitelets, User Events, Client Scripts', level: 'Advanced', color: '#5eead4', desc: 'Custom business logic, automation and tailored NetSuite solutions using SuiteScript 2.x for real enterprise workflows.' },
-    { orbit: 1, label: 'SQL', name: 'SuiteQL', category: 'ERP Core', focus: 'Reporting', use: 'Custom queries, datasets, analytics', level: 'Advanced', color: '#a78bfa', desc: 'Fast and flexible reporting queries for dashboards, KPIs, analyzers and highly optimized NetSuite data extraction.' },
-    { orbit: 1, label: 'SL', name: 'Suitelet', category: 'ERP Core', focus: 'Applications', use: 'Custom forms, portals, tools', level: 'Advanced', color: '#f472b6', desc: 'Interactive Suitelet applications for data entry, dashboards, popup tools, imports and enhanced user experiences.' },
-    { orbit: 1, label: 'MR', name: 'Map / Reduce', category: 'ERP Core', focus: 'Processing', use: 'Batch jobs, heavy processing', level: 'Advanced', color: '#fb7185', desc: 'Scalable Map/Reduce processing for large volume tasks, background operations and performance-conscious ERP automation.' },
-    { orbit: 1, label: 'RL', name: 'RESTlet / API', category: 'ERP Core', focus: 'Integration', use: 'External systems, APIs', level: 'Advanced', color: '#38bdf8', desc: 'Structured API connectivity between NetSuite and external platforms for automation, sync and system integration.' },
-    { orbit: 1, label: 'PDF', name: 'Advanced PDF / HTML', category: 'ERP Core', focus: 'Documents', use: 'Print formats, reports, forms', level: 'Advanced', color: '#f59e0b', desc: 'Professional PDF and HTML outputs for business-ready print formats, reports, transactional documents and approvals.' },
+    { orbit: 1, label: 'SS',  name: 'SuiteScript 2.1',          category: 'ERP Core',            focus: 'Automation',              use: 'Suitelets, User Events, Client Scripts', level: 'Advanced',     color: '#5eead4', desc: 'Custom business logic, automation and tailored NetSuite solutions using SuiteScript 2.x for real enterprise workflows.' },
+    { orbit: 1, label: 'SQL', name: 'SuiteQL',                   category: 'ERP Core',            focus: 'Reporting',               use: 'Custom queries, datasets, analytics',    level: 'Advanced',     color: '#a78bfa', desc: 'Fast and flexible reporting queries for dashboards, KPIs, analyzers and highly optimized NetSuite data extraction.' },
+    { orbit: 1, label: 'SL',  name: 'Suitelet',                  category: 'ERP Core',            focus: 'Applications',            use: 'Custom forms, portals, tools',            level: 'Advanced',     color: '#f472b6', desc: 'Interactive Suitelet applications for data entry, dashboards, popup tools, imports and enhanced user experiences.' },
+    { orbit: 1, label: 'MR',  name: 'Map / Reduce',              category: 'ERP Core',            focus: 'Processing',              use: 'Batch jobs, heavy processing',            level: 'Advanced',     color: '#fb7185', desc: 'Scalable Map/Reduce processing for large volume tasks, background operations and performance-conscious ERP automation.' },
+    { orbit: 1, label: 'API', name: 'RESTlet / API',             category: 'ERP Core',            focus: 'Integration',             use: 'External systems, APIs',                  level: 'Advanced',     color: '#38bdf8', desc: 'Structured API connectivity between NetSuite and external platforms for automation, sync and system integration.' },
+    { orbit: 1, label: 'PDF', name: 'Advanced PDF / HTML',       category: 'ERP Core',            focus: 'Documents',               use: 'Print formats, reports, forms',           level: 'Advanced',     color: '#f59e0b', desc: 'Professional PDF and HTML outputs for business-ready print formats, reports, transactional documents and approvals.' },
 
-    { orbit: 2, label: 'JS', name: 'JavaScript', category: 'Reporting & UI', focus: 'Frontend', use: 'Interactivity, behavior, UX', level: 'Advanced', color: '#facc15', desc: 'Dynamic UI behavior, business interaction logic and rich frontend functionality across portfolio and enterprise projects.' },
-    { orbit: 2, label: 'H5', name: 'HTML5', category: 'Reporting & UI', focus: 'Markup', use: 'Responsive structure, UI layout', level: 'Advanced', color: '#fb923c', desc: 'Clean semantic structures for responsive business interfaces, dashboards and professional portfolio presentation.' },
-    { orbit: 2, label: 'CSS', name: 'CSS3', category: 'Reporting & UI', focus: 'Design', use: 'Responsive design, animation', level: 'Advanced', color: '#60a5fa', desc: 'Professional styling systems, component design, animations and responsive layouts for modern business-facing experiences.' },
-    { orbit: 2, label: 'KUI', name: 'Telerik / Kendo UI', category: 'Reporting & UI', focus: 'Grids & Reports', use: 'Enterprise grids, reporting', level: 'Advanced', color: '#34d399', desc: 'Rich data grids, filters, grouping, exports and reporting interfaces for enterprise-grade .NET and NetSuite solutions.' },
-    { orbit: 2, label: 'KPI', name: 'Dashboards & KPIs', category: 'Reporting & UI', focus: 'Analytics', use: 'Cards, charts, insights', level: 'Advanced', color: '#22c55e', desc: 'Business-friendly dashboards with KPIs, analyzers, charts and decision-support reporting across ERP workflows.' },
-    { orbit: 2, label: 'XLS', name: 'Excel Import Tools', category: 'Reporting & UI', focus: 'Productivity', use: 'Bulk import, templates, validation', level: 'Advanced', color: '#10b981', desc: 'Excel and CSV import solutions with preview, progress tracking and validation to streamline routine business operations.' },
+    { orbit: 2, label: 'JS',  name: 'JavaScript',                category: 'Reporting & UI',      focus: 'Frontend',                use: 'Interactivity, behavior, UX',             level: 'Advanced',     color: '#facc15', desc: 'Dynamic UI behavior, business interaction logic and rich frontend functionality across portfolio and enterprise projects.' },
+    { orbit: 2, label: 'H5',  name: 'HTML5',                     category: 'Reporting & UI',      focus: 'Markup',                  use: 'Responsive structure, UI layout',         level: 'Advanced',     color: '#fb923c', desc: 'Clean semantic structures for responsive business interfaces, dashboards and professional portfolio presentation.' },
+    { orbit: 2, label: 'CSS', name: 'CSS3',                      category: 'Reporting & UI',      focus: 'Design',                  use: 'Responsive design, animation',            level: 'Advanced',     color: '#60a5fa', desc: 'Professional styling systems, component design, animations and responsive layouts for modern business-facing experiences.' },
+    { orbit: 2, label: 'KUI', name: 'Telerik / Kendo UI',        category: 'Reporting & UI',      focus: 'Grids & Reports',         use: 'Enterprise grids, reporting',             level: 'Advanced',     color: '#34d399', desc: 'Rich data grids, filters, grouping, exports and reporting interfaces for enterprise-grade .NET and NetSuite solutions.' },
+    { orbit: 2, label: 'KPI', name: 'Dashboards & KPIs',         category: 'Reporting & UI',      focus: 'Analytics',               use: 'Cards, charts, insights',                 level: 'Advanced',     color: '#22c55e', desc: 'Business-friendly dashboards with KPIs, analyzers, charts and decision-support reporting across ERP workflows.' },
+    { orbit: 2, label: 'XLS', name: 'Excel Import Tools',        category: 'Reporting & UI',      focus: 'Productivity',            use: 'Bulk import, templates, validation',      level: 'Advanced',     color: '#10b981', desc: 'Excel and CSV import solutions with preview, progress tracking and validation to streamline routine business operations.' },
 
-    { orbit: 3, label: '.NET', name: '.NET Core', category: 'Tools & Integration', focus: 'Application Development', use: 'Business apps, APIs, services', level: 'Advanced', color: '#8b5cf6', desc: 'Robust .NET development for enterprise applications, internal tools, business systems and extensible architectures.' },
-    { orbit: 3, label: 'C#', name: 'C#', category: 'Tools & Integration', focus: 'Backend Logic', use: 'Business logic, services, modules', level: 'Advanced', color: '#c084fc', desc: 'Core backend development for structured business logic, system integrations and high-utility enterprise features.' },
-    { orbit: 3, label: 'DB', name: 'SQL Server', category: 'Tools & Integration', focus: 'Data Layer', use: 'Queries, reports, storage', level: 'Advanced', color: '#f87171', desc: 'Reliable relational database design, reporting queries and business data handling for enterprise applications.' },
-    { orbit: 3, label: 'GH', name: 'GitHub', category: 'Tools & Integration', focus: 'Version Control', use: 'Code management, collaboration', level: 'Professional', color: '#e5e7eb', desc: 'Source control and project collaboration practices for maintainable, versioned and team-friendly development.' },
-    { orbit: 3, label: 'AI', name: 'AI Integration', category: 'Tools & Integration', focus: 'Emerging Tech', use: 'Automation, assistants, workflow ideas', level: 'Professional', color: '#60a5fa', desc: 'Practical exploration of AI-assisted workflows and smart automation opportunities relevant to ERP productivity.' },
-    { orbit: 3, label: 'API', name: 'REST / Integration Design', category: 'Tools & Integration', focus: 'Systems', use: 'Bridges, sync, external connectivity', level: 'Advanced', color: '#5eead4', desc: 'Structured integration thinking for linking NetSuite and custom systems into efficient business processes.' }
+    { orbit: 3, label: '.NET',name: '.NET Core',                 category: 'Tools & Integration', focus: 'Application Development', use: 'Business apps, APIs, services',           level: 'Advanced',     color: '#8b5cf6', desc: 'Robust .NET development for enterprise applications, internal tools, business systems and extensible architectures.' },
+    { orbit: 3, label: 'C#',  name: 'C#',                        category: 'Tools & Integration', focus: 'Backend Logic',            use: 'Business logic, services, modules',       level: 'Advanced',     color: '#c084fc', desc: 'Core backend development for structured business logic, system integrations and high-utility enterprise features.' },
+    { orbit: 3, label: 'DB',  name: 'SQL Server',                category: 'Tools & Integration', focus: 'Data Layer',                use: 'Queries, reports, storage',               level: 'Advanced',     color: '#f87171', desc: 'Reliable relational database design, reporting queries and business data handling for enterprise applications.' },
+    { orbit: 3, label: 'GH',  name: 'GitHub',                    category: 'Tools & Integration', focus: 'Version Control',           use: 'Code management, collaboration',          level: 'Professional', color: '#e5e7eb', desc: 'Source control and project collaboration practices for maintainable, versioned and team-friendly development.' },
+    { orbit: 3, label: 'AI',  name: 'AI Integration',            category: 'Tools & Integration', focus: 'Emerging Tech',             use: 'Automation, assistants, workflow ideas',  level: 'Professional', color: '#60a5fa', desc: 'Practical exploration of AI-assisted workflows and smart automation opportunities relevant to ERP productivity.' },
+    { orbit: 3, label: 'INT', name: 'REST / Integration Design', category: 'Tools & Integration', focus: 'Systems',                   use: 'Bridges, sync, external connectivity',    level: 'Advanced',     color: '#5eead4', desc: 'Structured integration thinking for linking NetSuite and custom systems into efficient business processes.' }
   ];
 
   function buildStars() {
     const stars = document.querySelector('#galaxyStars');
-    if (!stars) return;
+    if (!stars || stars.childElementCount) return;
     const frag = document.createDocumentFragment();
-    for (let i = 0; i < 70; i++) {
-      const s = document.createElement('span');
-      s.className = 'galaxy-star';
-      s.style.left = `${Math.random() * 100}%`;
-      s.style.top = `${Math.random() * 100}%`;
-      const size = Math.random() > 0.82 ? 3 : 2;
-      s.style.width = `${size}px`;
-      s.style.height = `${size}px`;
-      s.style.opacity = `${0.3 + Math.random() * 0.7}`;
-      frag.appendChild(s);
+    for (let i = 0; i < 75; i++) {
+      const dot = document.createElement('span');
+      dot.className = 'galaxy-star';
+      dot.style.left = `${Math.random() * 100}%`;
+      dot.style.top = `${Math.random() * 100}%`;
+      const size = Math.random() > 0.85 ? 3 : 2;
+      dot.style.width = `${size}px`;
+      dot.style.height = `${size}px`;
+      dot.style.opacity = `${0.22 + Math.random() * 0.75}`;
+      frag.appendChild(dot);
     }
     stars.appendChild(frag);
   }
 
   function updatePanel(skill, node) {
-    nameEl.textContent = skill.name;
-    descEl.textContent = skill.desc;
-    categoryEl.textContent = skill.category;
-    focusEl.textContent = skill.focus;
-    useEl.textContent = skill.use;
-    levelEl.textContent = skill.level;
-    if (hintEl) hintEl.innerHTML = `<i class="fa-solid fa-sparkles me-2"></i>${skill.category} • ${skill.focus} • ${skill.level}`;
+    if (nameEl) nameEl.textContent = skill.name;
+    if (descEl) descEl.textContent = skill.desc;
+    if (categoryEl) categoryEl.textContent = skill.category;
+    if (focusEl) focusEl.textContent = skill.focus;
+    if (useEl) useEl.textContent = skill.use;
+    if (levelEl) levelEl.textContent = skill.level;
+    if (hintEl) hintEl.innerHTML = `<i class="fa-solid fa-sparkles me-2"></i>Auto rotating • hover to stop • ${skill.category}`;
     document.querySelectorAll('.galaxy-node').forEach(n => n.classList.remove('is-active'));
     if (node) node.classList.add('is-active');
   }
 
   function buildNodes() {
-    const orbitContainers = {};
-    [1,2,3].forEach(o => orbitContainers[o] = stage.querySelector(`.galaxy-orbit[data-orbit="${o}"]`));
+    const orbitContainers = {
+      1: stage.querySelector('.orbit-1'),
+      2: stage.querySelector('.orbit-2'),
+      3: stage.querySelector('.orbit-3')
+    };
+
+    Object.values(orbitContainers).forEach(orbit => {
+      if (!orbit) return;
+      orbit.querySelectorAll('.galaxy-node-wrap').forEach(el => el.remove());
+    });
 
     [1,2,3].forEach(orbitNo => {
-      const orbitSkills = skills.filter(s => s.orbit === orbitNo);
+      const orbitSkills = skills.filter(skill => skill.orbit === orbitNo);
+      const orbitEl = orbitContainers[orbitNo];
+      if (!orbitEl) return;
+
       orbitSkills.forEach((skill, idx) => {
+        const angle = (360 / orbitSkills.length) * idx - 90;
         const wrap = document.createElement('div');
         wrap.className = 'galaxy-node-wrap';
-        wrap.dataset.orbit = skill.orbit;
-        const angle = (360 / orbitSkills.length) * idx - 90;
-        const r = orbitSize[orbitNo];
-        wrap.style.transform = `translate(-50%, -50%) rotate(${angle}deg) translateX(${r}px)`;
-        wrap.style.left = '50%';
-        wrap.style.top = '50%';
+        wrap.dataset.orbit = String(orbitNo);
+        wrap.style.setProperty('--angle', `${angle}deg`);
 
         const btn = document.createElement('button');
         btn.type = 'button';
@@ -230,30 +232,36 @@
         badge.style.setProperty('--node-color', skill.color);
         btn.appendChild(badge);
         wrap.appendChild(btn);
-        orbitContainers[orbitNo].appendChild(wrap);
+        orbitEl.appendChild(wrap);
 
-        const activate = () => { section.classList.add('paused'); updatePanel(skill, btn); };
+        const activate = () => updatePanel(skill, btn);
         btn.addEventListener('mouseenter', activate);
         btn.addEventListener('focus', activate);
         btn.addEventListener('click', activate);
       });
     });
 
-    stage.addEventListener('mouseleave', () => section.classList.remove('paused'));
-    stage.addEventListener('focusout', e => {
-      if (!stage.contains(e.relatedTarget)) section.classList.remove('paused');
-    });
-
-    const first = document.querySelector('.galaxy-node');
-    if (first) updatePanel(skills[0], first);
+    const firstBtn = stage.querySelector('.galaxy-node');
+    if (firstBtn) updatePanel(skills[0], firstBtn);
   }
 
-  pauseBtn?.addEventListener('click', () => section.classList.add('paused'));
-  playBtn?.addEventListener('click', () => section.classList.remove('paused'));
+  function pauseGalaxy() { section.classList.add('paused'); }
+  function playGalaxy() { section.classList.remove('paused'); }
+
+  stage.addEventListener('mouseenter', pauseGalaxy);
+  stage.addEventListener('mouseleave', playGalaxy);
+  stage.addEventListener('focusin', pauseGalaxy);
+  stage.addEventListener('focusout', (e) => {
+    if (!stage.contains(e.relatedTarget)) playGalaxy();
+  });
+
+  if (pauseBtn) pauseBtn.addEventListener('click', pauseGalaxy);
+  if (playBtn) playBtn.addEventListener('click', playGalaxy);
 
   buildStars();
   buildNodes();
 })();
+
 
 // ===== Missing image placeholders =====
 (() => {
